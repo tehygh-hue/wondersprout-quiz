@@ -642,6 +642,11 @@ $("startBtn").addEventListener("click", start);
 
 /* ---------------- links ---------------- */
 $("packCta").href = CONFIG.packUrl;
+/* Pack list site is live only once CONFIG.packUrl stops being the placeholder:
+   until then hide the button instead of sending families to a 404. */
+if (/gumroad\.com\/l\/trex-activity-pack/.test(CONFIG.packUrl)) {
+  $("packCta").style.display = "none";
+}
 $("ytCta").href = CONFIG.youtubeUrl;
 
 /* ---------------- confetti ---------------- */
