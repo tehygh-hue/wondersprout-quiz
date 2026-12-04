@@ -240,6 +240,8 @@ h2#qText{
 .cta-card small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.08em;opacity:.9;margin-top:2px}
 .cta-pack{background:var(--green)}
 .cta-yt{background:var(--coral)}
+.cta-sample{background:var(--sky)}
+@media(min-width:700px){.cta-sample{grid-column:1/-1}}
 
 footer{max-width:900px;margin:0 auto;padding:0 18px 40px;text-align:center;color:var(--grey);font-size:.74rem;font-weight:700}
 
@@ -311,11 +313,15 @@ footer{max-width:900px;margin:0 auto;padding:0 18px 40px;text-align:center;color
       <div class="cta">
         <a class="cta-card cta-pack" id="packCta" href="#" target="_blank" rel="noopener">
           <span class="ico" aria-hidden="true">🖍️</span>
-          <span>Get the FREE printable pack<small>6-page PDF &middot; 3 coloring pages + quiz + answer key</small></span>
+          <span>Get the full 6-page pack<small>Instant PDF &middot; 3 coloring pages + quiz + answer key</small></span>
         </a>
         <a class="cta-card cta-yt" id="ytCta" href="#" target="_blank" rel="noopener">
           <span class="ico" aria-hidden="true">▶</span>
           <span>Watch Episode 1 on YouTube<small>5 Crazy T-Rex Secrets</small></span>
+        </a>
+        <a class="cta-card cta-sample" id="sampleCta" href="#" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">📄</span>
+          <span>Try the FREE 2-page sample<small>Cover + 1 coloring page &middot; no sign-up</small></span>
         </a>
       </div>
       <p class="tiny">A new dino adventure every day on WonderSprout Kids.</p>
@@ -326,7 +332,7 @@ footer{max-width:900px;margin:0 auto;padding:0 18px 40px;text-align:center;color
 </main>
 
 <footer>
-  Free for families · no sign-up, no ads, no tracking · made by WonderSprout Kids
+  Quiz free for families · no sign-up, no tracking · made by WonderSprout Kids
 </footer>
 
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -345,7 +351,8 @@ footer{max-width:900px;margin:0 auto;padding:0 18px 40px;text-align:center;color
    >>> PLACEHOLDERS: replace the three values below with the real links.
    ===================================================================== */
 const CONFIG = {
-  packUrl:    "./ep01_trex_activity_pack.pdf",                            // free printable pack (served from this site)
+  packUrl:    "https://tehygh.gumroad.com/l/trex-activity-pack",          // full 6-page pack, sold on Gumroad
+  sampleUrl:  "./ep01_trex_sample.pdf",                                   // free 2-page sample (served from this site)
   youtubeUrl: "https://www.youtube.com/channel/UCYqG4Mg-SZRFh44HLRkPDMQ",  // WonderSprout Kids (@wondersproutkidz2026)
   channel:    "WonderSprout Kids"
 };
@@ -643,11 +650,7 @@ $("startBtn").addEventListener("click", start);
 
 /* ---------------- links ---------------- */
 $("packCta").href = CONFIG.packUrl;
-/* Pack list site is live only once CONFIG.packUrl stops being the placeholder:
-   until then hide the button instead of sending families to a 404. */
-if (/gumroad\.com\/l\/trex-activity-pack/.test(CONFIG.packUrl)) {
-  $("packCta").style.display = "none";
-}
+$("sampleCta").href = CONFIG.sampleUrl;
 $("ytCta").href = CONFIG.youtubeUrl;
 
 /* ---------------- confetti ---------------- */
