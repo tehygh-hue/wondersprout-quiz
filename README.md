@@ -3,4 +3,4 @@
 Single-file interactive quiz for kids (no dependencies, no external requests).
 Linked from WonderSprout Kids video descriptions.
 
-Live: https://tehygh-hue.github.io/wondersprout-quiz/
+Live: https://wondersprout-quiz.dynv6.net/

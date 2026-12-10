@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tehygh-hue.github.io/wondersprout-quiz/sitemap.xml
+Sitemap: https://wondersprout-quiz.dynv6.net/sitemap.xml
